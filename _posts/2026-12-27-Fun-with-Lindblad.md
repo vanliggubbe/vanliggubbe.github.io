@@ -21,7 +21,7 @@ Let \\(\hat \rho\\) be density matrix, Lindblad equation reads as
 		\right \\}
 	\right).
 \\]
-Let's split full Liouvillian as $\mathcal L = \mathcal A + \mathcal J$, where
+Let's split full Liouvillian as \\(\mathcal L = \mathcal A + \mathcal J\\), where
 \\[
     \mathcal A \hat \rho := 
     \hat A \hat \rho + \hat \rho \hat A^\dagger, \quad
@@ -54,7 +54,7 @@ Resolvent of the Liouvillian can be expressed through Neumann series
         \left(z + \zeta - \mathcal A\right)^{-1}
     \right]^k,
 \\]
-where $\zeta$ is an arbitrary number. If series converge, this method provides an efficient way to calculate resolvent applied to a density operator. Calculation of $(\zeta + \mathcal J) \hat \rho$ is trivial, evaluation of $(z + \zeta - \mathcal A)^{-1} \hat \rho$ is equivalent to solving Sylvester equation
+where \\(\zeta\\) is an arbitrary number. If series converge, this method provides an efficient way to calculate resolvent applied to a density operator. Calculation of \\((\zeta + \mathcal J) \hat \rho\\) is trivial, evaluation of \\((z + \zeta - \mathcal A)^{-1} \hat \rho\\) is equivalent to solving Sylvester equation
 \\[
     \left [
         i \hat H + \frac 12 \left(
@@ -67,82 +67,69 @@ where $\zeta$ is an arbitrary number. If series converge, this method provides a
     \right] = \hat \rho.
 \\]
 
-To analyze convergence of the series, let's find an upper bound for the operator in Neumann series.
-Fix some density operator $\hat \rho$ and consider
+The operator in Neumann series is a strict contraction if \\(\zeta \leqslant 0\\) and \\(\operatorname{Re} z > 0\\)[^beugnot2026]:
 \\[
-    \left(\zeta + \mathcal J\right)
-    \left(z + \zeta - \mathcal A\right)^{-1} \hat \rho = 
-    \int\limits_0^{+\infty} e^{-(z + \zeta) s} \left [
-        \zeta e^{\hat A s} \hat \rho e^{\hat A^\dagger s} + 
-        \sum\limits_{j=1}^m \hat L_j
-        e^{\hat A s} \hat \rho e^{\hat A^\dagger s}
-        \hat L_j^\dagger
-    \right ] \; \mathrm d s .
+    \left \\| 
+    (\zeta + \mathcal J) (z + \zeta - \mathcal J)^{-1} 
+    \right \\|\_{1 \to 1} < 1.
 \\]
-For an arbitrary $\zeta \geqslant 0$ and $\operatorname{Re} z > -\zeta$, the following inequality holds
-\\[
-    \left \\| \left(\zeta + \mathcal J\right)
-    \left(z + \zeta - \mathcal A\right)^{-1} \hat \rho \right \\|\_1
-    \leqslant 
-    \operatorname{tr}
-    \int\limits_0^{+\infty} \left[
-        \left(
-            1 - e^{\hat A^\dagger s} e^{\hat A s}
-        \right) \operatorname{Re} z
-        + \zeta
-    \right] e^{-(\operatorname{Re} z + \zeta) s}
-    \left | \hat \rho \right | \; \mathrm ds,
-\\]
-where $| \hat \rho |$ is an absolute value function of a self-adjoint operator. Notice, that
-\\[
-    1 - e^{\hat A^\dagger s} e^{\hat A s} = 
-    \int\limits_0^s e^{\hat A^\dagger u} \hat \Gamma e^{\hat A u}
-    \; \mathrm du, \quad \text{ hence } \quad
-    \left \\|1 - e^{\hat A^\dagger s} e^{\hat A s}\right \\|\_\infty \leqslant 
-    \min\left (1, s \left \\| \hat \Gamma \right \\|\_\infty\right).
-\\]
-Finally, 
-\\[
-    \left \\| \left(\zeta + \mathcal J\right)
-    \left(z + \zeta - \mathcal A\right)^{-1} \hat \rho \right \\|\_1
-    \leqslant 
-    \frac{
-        \zeta + \varphi_1 \left(
-            -\frac{\zeta + \operatorname{Re} z}
-            {\\| \hat \Gamma \\|\_\infty}
-        \right) \max \left (0, 
-        \operatorname{Re} z\right)
-    }{\zeta + \operatorname{Re} z}
-    \left \\| \hat \rho \right \\|\_1,
-    \quad
-    \text{where}
-    \quad
-    \varphi_1(x) = \frac{e^{x} - 1}{x}.
-\\]
+Moreover, in finite dimensions strict contractivity holds if \\(\zeta > 0 \\), \\(\operatorname{Re} z = 0\\), and \\(z \ne 0\\). This establishes convergence of the series in the right complex half-plane.
 
-This proves convergence of the series for $\operatorname{Re} z > 0$. One can also prove a strict inequality
+Resolvent of the Liouvillian has a trace-scaling property
 \\[
-    \left \\| \left(\zeta + \mathcal J\right)
-    \left(z + \zeta - \mathcal A\right)^{-1} \hat \rho \right \\|\_1 <
-    \left \\| \left(\zeta + \mathcal J\right)
-    \left(\operatorname{Re} z + \zeta - \mathcal A\right)^{-1} \hat \rho \right \\|\_1 ,
+    \operatorname{tr} (z - \mathcal L)^{-1} \hat \rho = \frac{1}{z} \operatorname{tr} \hat \rho.
 \\]
-which provides convergence of the series if $\operatorname{Re} z = 0$, $\operatorname{Im} z \ne 0$ in case of finite-dimensional Hilbert space. In infinite dimensions, since unit sphere is not a compact, the above inequality is insufficient to bound the norm of the operator.
-
+The partial sum of the series does not preserve it. Put \\(\mathcal R_0(z, \mathcal L) := 1 / z\\) and consider a recurrent relation
+\\[
+    \mathcal R_{n+1}(z, \mathcal L) := \left[ 1 + R_{n}(z, \mathcal L) (\zeta + \mathcal J) \right] (z + \zeta - \mathcal A)^{-1}.
+\\]
+For each \\(\hat \rho\\)
+\\[
+    \operatorname{tr} (z + \zeta + \mathcal J) \hat \rho = \operatorname{tr} (z + \zeta - \mathcal A) \hat \rho,
+\\]
+hence
+\\[
+    \operatorname{tr} (z + \zeta + J) (z + \zeta - \mathcal A)^{-1} \hat \rho = \operatorname{tr} \hat \rho
+\\]
+and
+\\[
+    \operatorname{tr} \mathcal R_{n+1} (z, \mathcal L) \hat \rho = \operatorname{tr} \mathcal R_{n} (z, \mathcal L) \hat \rho = \frac{1}{z} \operatorname{tr} \hat \rho.
+\\]
+If \\(\zeta + \mathcal J)(z + \zeta - \mathcal A)^{-1}\\) is a strict contraction, the sequence \\(\mathcal R_n (z, \mathcal L)\\) converges to the resolvent. Notice that
+\\[
+    (z + \zeta - \mathcal A)^{-1} \hat \rho = \int\limits_0^{+\infty}
+    e^{-(z + \zeta) s} e^{\hat A s} \hat \rho e^{\hat A^\dagger s} \;\mathrm d s
+\\]
+and
+\\[
+    (\zeta + \mathcal J)(z + \zeta - \mathcal A)^{-1} \hat \rho = \int\limits_0^{+\infty}
+    e^{-(z + \zeta) s} \left [
+    \zeta e^{\hat A s} \hat \rho e^{\hat A^\dagger s}
+    \sum\limits_{j=1}^m \hat L_j e^{\hat A s} \hat \rho e^{\hat A^\dagger s} \hat L_j^\dagger \right] \;\mathrm d s,
+\\]
+hence for real \\(z > \zeta\\), both these operators are positive, i.e. map positive semidefinite density operator to another positive semidefinite operator. Therefore, for real and positive \\(z\\), each \\(\mathcal R_n(z, \mathcal L)\\) is also a positive map. The recurrent relation can be resolved into
+\\[
+    \mathcal R_{n}(z, \mathcal L) = (z + \zeta - \mathcal A)^{-1} \sum\limits_{k=0}^{n-1} \left[
+        (\zeta + \mathcal J)(z + \zeta - \mathcal A)^{-1}
+    \right]^k + \frac{1}{z} \left[
+        (\zeta + \mathcal J)(z + \zeta - \mathcal A)^{-1}
+    \right]^n.
+\\]
+For a given density operator \\(\hat \rho\\), \\(\mathcal R_n(z, \mathcal L) \hat \rho\\) can also be easily evaluated.
 ## First-order integration scheme
 
-Authors of Ref.[^beugnot2026] suggest to use implicit Euler method for solving Lindblad equation in real time. For real positive $z$, the resolvent $(z - \mathcal L)^{-1}$ is positive and trace preserving, and can be conveniently applied using Neumann series. Here, I propose even a simple version.
+Authors of Ref.[^beugnot2026] suggest to use implicit Euler method for solving Lindblad equation in real time. For real positive \\(z\\), the resolvent \\(z - \mathcal L)^{-1}\\) is positive and trace preserving, and can be conveniently applied using Neumann series. Here, I propose even a simple version.
 
-Fix $t > 0$ and consider
+Fix \\(t > 0\\) and consider
 \\[
    \mathcal U^{(1)}(t) := (1 + t \mathcal J)(1 - t \mathcal A)^{-1}.
 \\]
-To prove $\\| \mathcal U^{(1)}(t) \\| \leqslant 1$, one can use the above bound for Neumann series with $z = 0$ and $\zeta = 1 / t$. Sylvester equation for evaluation of $(\zeta - \mathcal A)^{-1} \hat \rho$ turns into Lyapunov equation, hence operator $(\zeta - \mathcal A)^{-1}$ preserves positivity. Trace preservation follows from
+To prove \\(\\| \mathcal U^{(1)}(t) \\| \leqslant 1\\), one can use the above bound for Neumann series with \\(z = 0\\) and \\(\zeta = 1 / t\\). Sylvester equation for evaluation of \\((\zeta - \mathcal A)^{-1} \hat \rho\\) turns into Lyapunov equation, hence operator \\((\zeta - \mathcal A)^{-1}\\) preserves positivity. Trace preservation follows from
 \\[
     \operatorname{tr} (\zeta - \mathcal A) \hat \rho = 
     \operatorname{tr} (\zeta + \mathcal J) \hat \rho
 \\]
-for any $\hat \rho$. Finally, for small $t$ the evolution operator expands as
+for any \\(\hat \rho\\). Finally, for small \\(t\\) the evolution operator expands as
 \\[
     \mathcal U^{(1)}(t) = 1 + (\mathcal J + \mathcal A)t+  
     o(t) = \exp(\mathcal L t) + o(t).
@@ -150,15 +137,15 @@ for any $\hat \rho$. Finally, for small $t$ the evolution operator expands as
 
 ## Steady state
 
-Since operator $\mathcal U^{(1)}(t)$ is trace preserving for any $t > 0$, it has a stationary point
+Since operator \\(\mathcal U^{(1)}(t)\\) is trace preserving for any \\(t > 0\\), it has a stationary point
 \\(
     \mathcal U^{(1)}(t) \hat w_t = \hat w_t.
 \\)
-Then, $\hat \rho_\infty := (1 - t \mathcal A)^{-1} \hat w_t$ is also a stationary point, but of another operator
+Then, \\(\hat \rho_\infty := (1 - t \mathcal A)^{-1} \hat w_t\\) is also a stationary point, but of another operator
 \\[
     (1 - t \mathcal A)^{-1} (1 + t \mathcal J) \hat \rho_\infty = \hat \rho_\infty
 \\]
-Applying $(1 - t \mathcal A)$ to both sides, one finds that $\mathcal L \hat \rho_\infty = 0$.
+Applying \\((1 - t \mathcal A)\\) to both sides, one finds that \\(\mathcal L \hat \rho_\infty = 0\\).
 
 What is all this good for? At least, the steady state and the response functions are relatively easy to compute. Benefit for evolution is not so obvious, there are also other schemes of the same order[^chen2026]. Would be cool to have a second order PTP scheme, maybe one can merge together multiple different first order schemes.
 
