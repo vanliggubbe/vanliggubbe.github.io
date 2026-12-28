@@ -73,7 +73,7 @@ The operator in Neumann series is a strict contraction if \\(\zeta \leqslant 0\\
     (\zeta + \mathcal J) (z + \zeta - \mathcal J)^{-1} 
     \right \\|\_{1 \to 1} < 1.
 \\]
-Moreover, in finite dimensions strict contractivity holds if \\(\zeta > 0 \\), \\(\operatorname{Re} z = 0\\), and \\(z \ne 0\\). This establishes convergence of the series in the right complex half-plane.
+This establishes convergence of the series in the right complex half-plane.
 
 Resolvent of the Liouvillian has a trace-scaling property
 \\[
