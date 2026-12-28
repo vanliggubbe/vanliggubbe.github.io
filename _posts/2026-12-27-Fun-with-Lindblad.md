@@ -67,7 +67,7 @@ where \\(\zeta\\) is an arbitrary number. If series converge, this method provid
     \right] = \hat \rho.
 \\]
 
-The operator in Neumann series is a strict contraction if \\(\zeta \leqslant 0\\) and \\(\operatorname{Re} z > 0\\)[^beugnot2026]:
+The operator in Neumann series is a strict contraction if \\(\zeta \geqslant 0\\) and \\(\operatorname{Re} z > 0\\)[^beugnot2026]:
 \\[
     \left \\| 
     (\zeta + \mathcal J) (z + \zeta - \mathcal J)^{-1} 
